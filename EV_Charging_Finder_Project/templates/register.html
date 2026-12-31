@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Create account | VoltWay{% endblock %}
+{% block content %}<section class="auth-layout"><div class="auth-aside"><div class="eyebrow">JOIN THE NETWORK</div><h1>Make every<br><em>stop count.</em></h1><p>Create an account to discover and save EV charging locations.</p></div>
+<div class="auth-card"><div class="eyebrow">GET STARTED</div><h2>Create account</h2><p class="muted">It only takes a moment.</p>
+<form method="post" class="form"><label>Full name<input name="name" placeholder="Your name" required></label><label>Email address<input type="email" name="email" placeholder="you@example.com" required></label><label>Password<input type="password" name="password" minlength="8" placeholder="At least 8 characters" required></label><button class="button primary full">Create account <span>→</span></button></form><p class="auth-bottom">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p></div></section>{% endblock %}

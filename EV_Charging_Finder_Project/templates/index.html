@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> YOUR ELECTRIC JOURNEY, SIMPLIFIED</div>
+    <h1>Find your next<br><em>charge.</em></h1>
+    <p class="hero-text">Discover EV charging points, compare charger types and power, and plan your next stop with one clean dashboard.</p>
+    <div class="hero-actions"><a class="button primary" href="{{ url_for('register') }}">Get started <span>↗</span></a><a class="text-link" href="{{ url_for('login') }}">I already have an account</a></div>
+    <div class="hero-note"><span class="note-icon">✦</span> Built for smarter, more confident EV journeys.</div>
+  </div>
+  <div class="hero-visual">
+    <div class="visual-glow"></div><div class="charge-card">
+      <div class="card-top"><span class="mini-label">CHARGING NETWORK</span><span class="live-dot">DEMO</span></div>
+      <div class="map-art">
+        <div class="road road-one"></div><div class="road road-two"></div><div class="road road-three"></div>
+        <span class="map-pin pin-a">⚡</span><span class="map-pin pin-b">⚡</span><span class="map-pin pin-c">⚡</span>
+        <div class="map-label">Find power nearby</div>
+      </div>
+      <div class="visual-stats"><div><strong>Nearby</strong><small>Station discovery</small></div><div><strong>Live map</strong><small>Interactive view</small></div></div>
+    </div>
+    <div class="floating-chip"><span>⚡</span><div><b>Charge smarter</b><small>Every kilometre counts</small></div></div>
+  </div>
+</section>
+<section class="feature-strip">
+  <div><span class="feature-icon">⌖</span><b>Explore nearby</b><small>Find charging locations on a map</small></div>
+  <div><span class="feature-icon">↗</span><b>Compare options</b><small>Check connector and power details</small></div>
+  <div><span class="feature-icon">♡</span><b>Plan ahead</b><small>Save stations for later</small></div>
+</section>
+{% endblock %}

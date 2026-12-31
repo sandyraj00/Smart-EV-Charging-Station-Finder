@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Explore stations | VoltWay{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% endblock %}
+{% block content %}
+<section class="dashboard-head"><div><div class="eyebrow">EV CHARGING DISCOVERY</div><h1>Good to see you, {{ name.split(' ')[0] }}.</h1><p class="muted">Find a charging point that fits your journey.</p></div><button class="button outline" id="locateBtn">⌖ Use my location</button></section>
+<section class="stats-grid"><div class="stat-card"><span class="stat-icon">⌖</span><div><small>Stations listed</small><strong id="totalCount">—</strong></div></div><div class="stat-card"><span class="stat-icon green">⚡</span><div><small>Available (demo)</small><strong id="availableCount">—</strong></div></div><div class="stat-card"><span class="stat-icon amber">↗</span><div><small>Fast chargers</small><strong id="fastCount">—</strong></div></div></section>
+<section class="explorer">
+  <div class="station-panel"><div class="panel-heading"><div><div class="eyebrow">DISCOVER</div><h2>Charging stations</h2></div><span class="count-pill" id="resultCount">0 results</span></div>
+    <div class="search-box"><span>⌕</span><input id="searchInput" placeholder="Search city, station or connector..."></div>
+    <div class="filter-row"><select id="statusFilter"><option value="">All statuses</option><option>Available</option><option>Busy</option><option>Unavailable</option></select><select id="chargerFilter"><option value="">All connectors</option><option>CCS2</option><option>Type 2</option><option>CHAdeMO</option></select></div>
+    <div id="stationList" class="station-list"><div class="loading">Loading stations…</div></div>
+    <p class="data-note">ⓘ Sample stations are demonstration records, not verified live availability.</p>
+  </div>
+  <div class="map-panel"><div class="map-toolbar"><div><b>Station map</b><small>Explore listed locations</small></div><span class="map-legend"><i></i> Demo locations</span></div><div id="map"></div></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+{% endblock %}

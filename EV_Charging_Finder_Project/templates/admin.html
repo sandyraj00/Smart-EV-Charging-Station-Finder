@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Admin | VoltWay{% endblock %}
+{% block content %}
+<section class="dashboard-head"><div><div class="eyebrow">NETWORK MANAGEMENT</div><h1>Station administration</h1><p class="muted">Add a charging station to the prototype directory.</p></div><a class="button outline" href="{{ url_for('dashboard') }}">← Back to explorer</a></section>
+<section class="admin-layout"><div class="auth-card admin-form"><div class="eyebrow">NEW LOCATION</div><h2>Add station</h2><form id="stationForm" class="form">
+<label>Station name<input name="name" required placeholder="Example EV Hub"></label><label>Address<input name="address" required placeholder="City, State"></label>
+<div class="form-two"><label>Latitude<input name="lat" type="number" step="any" required placeholder="8.17"></label><label>Longitude<input name="lng" type="number" step="any" required placeholder="77.25"></label></div>
+<div class="form-two"><label>Connector<select name="charger"><option>CCS2</option><option>Type 2</option><option>CHAdeMO</option></select></label><label>Power (kW)<input name="power_kw" type="number" step="any" required value="22"></label></div>
+<div class="form-two"><label>Status<select name="status"><option>Available</option><option>Busy</option><option>Unavailable</option></select></label><label>Price (₹/kWh)<input name="price" type="number" step="any" value="15"></label></div>
+<label>Operating hours<input name="hours" value="Open 24 hours"></label><button class="button primary full">Add station</button><p id="formMessage" class="form-message"></p></form></div>
+<div class="admin-info"><div class="feature-icon">✦</div><h2>Keep the directory useful.</h2><p>Only add locations and operating details that you have verified. This student prototype does not connect to charger operators or confirm real-time port availability.</p><div class="info-line"><b>Admin demo login</b><span>admin@evfinder.local</span><span>Admin123!</span></div></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='admin.js') }}"></script>{% endblock %}
